@@ -1,0 +1,235 @@
+---
+import { hero } from '../data/site';
+
+const copyLines = hero.copy.split('\n');
+---
+
+<section class="hero" aria-label="メインビジュアル">
+  <div class="hero-grid" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="container hero-inner">
+    <p class="hero-eyebrow hero-anim" style="--d: 0s">
+      <span class="hero-eyebrow-mark" aria-hidden="true"></span>
+      {hero.eyebrow}
+    </p>
+
+    <h1 class="hero-copy">
+      {
+        copyLines.map((line, i) => (
+          <span class="hero-copy-line">
+            <span class="hero-anim" style={`--d: ${0.12 + i * 0.14}s`}>
+              {line}
+            </span>
+          </span>
+        ))
+      }
+    </h1>
+
+    <p class="hero-sub hero-anim" style="--d: 0.5s">{hero.sub}</p>
+
+    <div class="hero-cta hero-anim" style="--d: 0.66s">
+      <a class="btn btn--primary" href={hero.ctaPrimary.href}>
+        {hero.ctaPrimary.label}
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost" href={hero.ctaSecondary.href}>
+        {hero.ctaSecondary.label}
+      </a>
+    </div>
+  </div>
+
+  <p class="hero-watermark hero-anim" style="--d: 0.8s" aria-hidden="true">DACHO</p>
+
+  <div class="hero-scroll hero-anim" style="--d: 0.9s" aria-hidden="true">
+    <span class="hero-scroll-label">Scroll</span>
+    <span class="hero-scroll-line"></span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(88svh, 640px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(8rem, 16vh, 12rem) clamp(6rem, 12vh, 9rem);
+    overflow: hidden;
+  }
+
+  /* 背景のレイアウトグリッド線 */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .hero-grid span {
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #f0f0ec 18%, #f0f0ec 82%, transparent);
+  }
+
+  .hero-inner {
+    position: relative;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .hero-eyebrow-mark {
+    width: 2.25rem;
+    height: 2px;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .hero-copy {
+    font-size: var(--fs-hero);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0.015em;
+  }
+
+  .hero-copy-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-copy-line > span {
+    display: inline-block;
+  }
+
+  .hero-sub {
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-size: var(--fs-lead);
+    color: var(--ink-soft);
+    max-width: 34em;
+  }
+
+  .hero-cta {
+    margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* 最背面の透かしタイポグラフィ */
+  .hero-watermark {
+    position: absolute;
+    right: -0.04em;
+    bottom: -0.24em;
+    font-size: clamp(7rem, 20vw, 17rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px #ebebe7;
+    user-select: none;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-scroll-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    writing-mode: vertical-rl;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 3.5rem;
+    background: var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    animation: scroll-line 2.2s var(--ease-out) infinite;
+  }
+
+  @keyframes scroll-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    55% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  /* 読み込み時のステージング表示 */
+  .hero-anim {
+    opacity: 0;
+    transform: translateY(1.2em);
+    animation: hero-in 0.9s var(--ease-out) forwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  @keyframes hero-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-anim {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .hero-scroll-line::after {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      min-height: max(78svh, 560px);
+    }
+
+    .hero-cta .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .hero-scroll {
+      display: none;
+    }
+  }
+</style>

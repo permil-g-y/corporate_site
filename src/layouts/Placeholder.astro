@@ -1,0 +1,50 @@
+---
+/**
+ * 下層ページ制作フェーズまでの暫定ページ。
+ * TOPデザイン確定後、各ページを本実装に置き換える。
+ */
+import Base from './Base.astro';
+import { seo } from '../data/site';
+
+interface Props {
+  titleJa: string;
+  titleEn: string;
+}
+
+const { titleJa, titleEn } = Astro.props;
+---
+
+<Base title={`${titleJa} | ${seo.titleBase}`} description={seo.description}>
+  <section class="placeholder">
+    <div class="container">
+      <p class="eyebrow">
+        <span>{titleEn}</span>
+      </p>
+      <h1 class="placeholder-title">{titleJa}</h1>
+      <p class="placeholder-text">
+        このページは現在制作中です。公開まで今しばらくお待ちください。
+      </p>
+      <a class="textlink" href="/">
+        トップページへ戻る
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .placeholder {
+    padding-block: clamp(11rem, 26vh, 16rem) clamp(7rem, 18vh, 12rem);
+  }
+
+  .placeholder-title {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+  }
+
+  .placeholder-text {
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+    margin-bottom: 2.5rem;
+  }
+</style>

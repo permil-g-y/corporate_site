@@ -1,0 +1,62 @@
+---
+import { about } from '../data/site';
+
+const headlineLines = about.headline.split('\n');
+---
+
+<section class="section section--line" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <p class="eyebrow">
+        <span class="eyebrow-no">{about.no}</span>
+        <span>{about.label}</span>
+      </p>
+    </div>
+
+    <div class="about-body">
+      <h2 class="about-headline reveal">
+        {headlineLines.map((line) => <span class="about-headline-line">{line}</span>)}
+      </h2>
+      <p class="about-text reveal" style="--reveal-delay: 0.12s">{about.body}</p>
+      <a class="textlink reveal" style="--reveal-delay: 0.2s" href="/company">
+        会社概要を見る
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .about-headline {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .about-headline-line {
+    display: block;
+  }
+
+  .about-text {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--ink-soft);
+    max-width: 38em;
+  }
+
+  .about-grid .textlink {
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  @media (max-width: 767px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

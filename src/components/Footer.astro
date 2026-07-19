@@ -1,0 +1,116 @@
+---
+import { company, nav } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="container site-footer-inner">
+    <div class="site-footer-brand">
+      <p class="site-footer-logo">
+        DACHO<span class="site-footer-logo-dot" aria-hidden="true"></span>
+      </p>
+      <p class="site-footer-tagline">SNS教育・マーケティングで、人と事業の可能性を広げる。</p>
+    </div>
+
+    <nav class="site-footer-nav" aria-label="フッターナビゲーション">
+      <ul class="site-footer-list">
+        {
+          nav.footerPages.map((item) => (
+            <li>
+              <a class="site-footer-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="site-footer-list site-footer-list--legal">
+        {
+          nav.footerLegal.map((item) => (
+            <li>
+              <a class="site-footer-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container site-footer-bottom">
+    <p class="site-footer-copy">
+      &copy; {year} {company.nameEn} All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: #fff;
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) 2rem;
+  }
+
+  .site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .site-footer-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .site-footer-logo-dot {
+    width: 0.42em;
+    height: 0.42em;
+    margin-left: 0.18em;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .site-footer-tagline {
+    margin-top: 1rem;
+    font-size: var(--fs-small);
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .site-footer-nav {
+    display: flex;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    flex-wrap: wrap;
+  }
+
+  .site-footer-list {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+  }
+
+  .site-footer-link {
+    font-size: var(--fs-small);
+    color: rgba(255, 255, 255, 0.75);
+    transition: color 0.3s var(--ease-out);
+  }
+
+  .site-footer-link:hover {
+    color: var(--accent);
+  }
+
+  .site-footer-bottom {
+    border-top: 1px solid var(--line-dark);
+    padding-top: 1.75rem;
+  }
+
+  .site-footer-copy {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.45);
+  }
+</style>

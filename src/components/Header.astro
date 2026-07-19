@@ -1,0 +1,252 @@
+---
+import { nav } from '../data/site';
+---
+
+<header class="site-header" data-header>
+  <div class="site-header-inner">
+    <a class="site-logo" href="/" aria-label="DACHO トップページ">
+      DACHO<span class="site-logo-dot" aria-hidden="true"></span>
+    </a>
+
+    <nav class="site-nav" aria-label="グローバルナビゲーション">
+      <ul class="site-nav-list">
+        {
+          nav.header.map((item) => (
+            <li>
+              <a class="site-nav-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary site-header-cta" href="/#contact">お問い合わせ</a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <span class="visually-hidden">メニューを開く</span>
+      <span class="menu-toggle-bar" aria-hidden="true"></span>
+      <span class="menu-toggle-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="モバイルナビゲーション">
+      <ul class="mobile-menu-list">
+        {
+          nav.header.map((item) => (
+            <li>
+              <a class="mobile-menu-link" href={item.href} data-menu-close>
+                <span class="mobile-menu-en">{item.label}</span>
+                <span class="mobile-menu-ja">{item.labelJa}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--accent mobile-menu-cta" href="/#contact" data-menu-close>お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-out);
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  .site-header-inner {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .site-logo-dot {
+    width: 0.42em;
+    height: 0.42em;
+    margin-left: 0.18em;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .site-nav {
+    margin-left: auto;
+  }
+
+  .site-nav-list {
+    display: flex;
+    gap: 2.25rem;
+  }
+
+  .site-nav-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+    padding-block: 0.4em;
+  }
+
+  .site-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .site-nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .site-header-cta {
+    padding: 0.7em 1.6em;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .menu-toggle-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle-bar:nth-child(2) {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle-bar:nth-child(3) {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    display: none;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .mobile-menu-list {
+    padding: 0.5rem var(--gutter);
+  }
+
+  .mobile-menu-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-menu-en {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu-ja {
+    font-size: var(--fs-xs);
+    color: var(--ink-mute);
+  }
+
+  .mobile-menu-cta {
+    margin: 1.25rem var(--gutter) 1.75rem;
+    width: calc(100% - var(--gutter) * 2);
+  }
+
+  @media (max-width: 860px) {
+    .site-nav,
+    .site-header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+
+    .mobile-menu:not([hidden]) {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  const onScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setMenu = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    const label = toggle.querySelector('.visually-hidden');
+    if (label) label.textContent = open ? 'メニューを閉じる' : 'メニューを開く';
+  };
+
+  toggle?.addEventListener('click', () => {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu?.querySelectorAll('[data-menu-close]').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>

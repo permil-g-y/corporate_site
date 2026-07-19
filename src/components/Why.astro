@@ -1,0 +1,75 @@
+---
+import { whyDacho } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section class="section section--line" id="why">
+  <div class="container">
+    <SectionHead no={whyDacho.no} label={whyDacho.label} headline={whyDacho.headline} />
+
+    <ol class="why-grid">
+      {
+        whyDacho.items.map((item, i) => (
+          <li class="why-item reveal" style={`--reveal-delay: ${(i % 2) * 0.1}s`}>
+            <p class="why-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="why-title">{item.title}</h3>
+            <p class="why-body">{item.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .why-item {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.5rem;
+    position: relative;
+  }
+
+  .why-item::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .why-no {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+  }
+
+  .why-title {
+    margin-top: 0.9rem;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .why-body {
+    margin-top: 0.9rem;
+    font-size: var(--fs-small);
+    line-height: 2;
+    color: var(--ink-soft);
+    max-width: 32em;
+  }
+
+  @media (max-width: 767px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

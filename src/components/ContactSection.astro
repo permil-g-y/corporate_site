@@ -1,0 +1,373 @@
+---
+import { contact, company, CONTACT_FORM_ENDPOINT } from '../data/site';
+---
+
+<section class="section contact on-dark" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-intro reveal">
+      <p class="eyebrow contact-eyebrow">
+        <span class="eyebrow-no">{contact.no}</span>
+        <span>{contact.label}</span>
+      </p>
+      <h2 class="contact-headline">{contact.headline}</h2>
+      <p class="contact-lead">{contact.lead}</p>
+
+      <a
+        class="contact-instagram"
+        href={company.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          class="contact-instagram-icon"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect>
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+        </svg>
+        Instagram
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <form class="contact-form reveal" style="--reveal-delay: 0.12s" novalidate data-contact-form data-endpoint={CONTACT_FORM_ENDPOINT}>
+      <div class="field">
+        <label class="field-label" for="cf-name">お名前 <span class="field-required">必須</span></label>
+        <input class="field-input" id="cf-name" name="name" type="text" autocomplete="name" required data-error-empty="お名前を入力してください" />
+        <p class="field-error" id="cf-name-error" role="status"></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cf-company">会社名・活動名</label>
+        <input class="field-input" id="cf-company" name="company" type="text" autocomplete="organization" />
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cf-email">メールアドレス <span class="field-required">必須</span></label>
+        <input
+          class="field-input"
+          id="cf-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          data-error-empty="メールアドレスを入力してください"
+          data-error-invalid="メールアドレスの形式が正しくありません"
+        />
+        <p class="field-error" id="cf-email-error" role="status"></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cf-type">お問い合わせ種別 <span class="field-required">必須</span></label>
+        <div class="field-select-wrap">
+          <select class="field-input field-select" id="cf-type" name="type" required data-error-empty="お問い合わせ種別を選択してください">
+            <option value="" selected>選択してください</option>
+            <option value="事業に関するご相談">事業に関するご相談</option>
+            <option value="キャスティング・PRのご依頼">キャスティング・PRのご依頼</option>
+            <option value="取材・その他">取材・その他</option>
+          </select>
+        </div>
+        <p class="field-error" id="cf-type-error" role="status"></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="cf-message">お問い合わせ内容 <span class="field-required">必須</span></label>
+        <textarea class="field-input field-textarea" id="cf-message" name="message" rows="6" required data-error-empty="お問い合わせ内容を入力してください"></textarea>
+        <p class="field-error" id="cf-message-error" role="status"></p>
+      </div>
+
+      <div class="contact-form-footer">
+        <button class="btn btn--accent contact-submit" type="submit" data-submit>
+          <span data-submit-label>送信する</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="contact-form-status" data-form-status role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .contact-eyebrow {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .contact-eyebrow .eyebrow-no {
+    color: #fff;
+  }
+
+  .contact-headline {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .contact-lead {
+    margin-top: 1.5rem;
+    font-size: var(--fs-small);
+    line-height: 2.1;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 30em;
+  }
+
+  .contact-instagram {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 0.45em;
+    transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  }
+
+  .contact-instagram:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .contact-instagram .btn-arrow {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .contact-instagram:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ---- Form ---- */
+  .contact-form {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .field-label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .field-required {
+    display: inline-block;
+    margin-left: 0.6em;
+    padding: 0.1em 0.6em;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 999px;
+    vertical-align: 0.1em;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 0.85em 1em;
+    font-size: var(--fs-body);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+  }
+
+  .field-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .field-input.is-invalid {
+    border-color: #ff7a6b;
+  }
+
+  .field-select-wrap {
+    position: relative;
+  }
+
+  .field-select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 1.1em;
+    top: 50%;
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.6);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .field-select {
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .field-select option {
+    color: var(--ink);
+    background: #fff;
+  }
+
+  .field-textarea {
+    resize: vertical;
+    min-height: 9em;
+  }
+
+  .field-error {
+    font-size: var(--fs-xs);
+    color: #ff9c90;
+    min-height: 1.2em;
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .contact-form-footer {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-submit {
+    min-width: 12em;
+  }
+
+  .contact-submit[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .contact-form-status {
+    font-size: var(--fs-small);
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .contact-form-status.is-success {
+    color: var(--accent);
+  }
+
+  .contact-form-status.is-error {
+    color: #ff9c90;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const endpoint = form.dataset.endpoint ?? '';
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const fields = Array.from(form.querySelectorAll<Field>('[required]'));
+
+    const errorEl = (field: Field) => document.getElementById(`${field.id}-error`);
+
+    const validateField = (field: Field): boolean => {
+      let message = '';
+      const value = field.value.trim();
+      if (!value) {
+        message = field.dataset.errorEmpty ?? '入力してください';
+      } else if (field instanceof HTMLInputElement && field.type === 'email' && !emailRe.test(value)) {
+        message = field.dataset.errorInvalid ?? '形式が正しくありません';
+      }
+      const el = errorEl(field);
+      if (el) el.textContent = message;
+      field.classList.toggle('is-invalid', Boolean(message));
+      field.setAttribute('aria-invalid', message ? 'true' : 'false');
+      return !message;
+    };
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => validateField(field));
+      field.addEventListener('input', () => {
+        if (field.classList.contains('is-invalid')) validateField(field);
+      });
+    });
+
+    const setStatus = (text: string, kind?: 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.classList.toggle('is-success', kind === 'success');
+      status.classList.toggle('is-error', kind === 'error');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const results = fields.map((f) => validateField(f));
+      if (results.includes(false)) {
+        const firstInvalid = fields.find((f) => f.classList.contains('is-invalid'));
+        firstInvalid?.focus();
+        setStatus('入力内容をご確認ください。', 'error');
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = '送信中…';
+      setStatus('');
+
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(form),
+          });
+          if (!res.ok) throw new Error(`submit failed: ${res.status}`);
+        } else {
+          // TODO(要確認): フォーム送信先が未確定のため、確定まで送信をシミュレートする
+          await new Promise((r) => setTimeout(r, 900));
+        }
+        form.reset();
+        setStatus('お問い合わせを受け付けました。担当者よりご連絡いたします。', 'success');
+      } catch {
+        setStatus('送信に失敗しました。時間をおいて再度お試しください。', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = '送信する';
+      }
+    });
+  }
+</script>

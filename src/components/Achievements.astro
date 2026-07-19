@@ -1,0 +1,120 @@
+---
+import { featuredAchievements as data } from '../data/site';
+import SectionHead from './SectionHead.astro';
+
+/** 成果文中の強調語句を <em> で分割する */
+const splitResult = (result: string, highlight: string) => {
+  const idx = result.indexOf(highlight);
+  if (idx === -1) return { before: result, em: '', after: '' };
+  return {
+    before: result.slice(0, idx),
+    em: highlight,
+    after: result.slice(idx + highlight.length),
+  };
+};
+---
+
+<section class="section section--line" id="achievements">
+  <div class="container">
+    <SectionHead no={data.no} label={data.label} headline={data.headline} lead={data.lead} />
+
+    <div class="ach-grid">
+      {
+        data.items.map((item, i) => {
+          const parts = splitResult(item.result, item.highlight);
+          return (
+            <article class="ach reveal" style={`--reveal-delay: ${(i % 2) * 0.1}s`}>
+              <div class="ach-meta">
+                <p class="ach-category">{item.category}</p>
+                <p class="ach-support">{item.support}</p>
+              </div>
+              <p class="ach-result">
+                {parts.before}
+                <em class="ach-em">{parts.em}</em>
+                {parts.after}
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="ach-more reveal">
+      <a class="textlink" href={data.detailLink.href}>
+        {data.detailLink.label}
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .ach {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: border-color 0.35s var(--ease-out);
+  }
+
+  .ach:hover {
+    border-color: var(--ink);
+  }
+
+  .ach-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .ach-category {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .ach-support {
+    font-size: var(--fs-xs);
+    color: var(--ink-mute);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.25em 0.9em;
+  }
+
+  .ach-result {
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.9;
+    margin-top: auto;
+  }
+
+  .ach-em {
+    font-style: normal;
+    font-weight: 800;
+    font-size: 1.25em;
+    letter-spacing: 0.01em;
+    /* アクセント色のマーカー */
+    background: linear-gradient(transparent 68%, var(--accent) 68%, var(--accent) 94%, transparent 94%);
+    padding-inline: 0.05em;
+  }
+
+  .ach-more {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    text-align: right;
+  }
+
+  @media (max-width: 767px) {
+    .ach-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

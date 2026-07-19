@@ -1,0 +1,55 @@
+---
+import { industries } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section class="section section--line" id="industries">
+  <div class="container">
+    <SectionHead
+      no={industries.no}
+      label={industries.label}
+      headline={industries.headline}
+      lead={industries.lead}
+    />
+
+    <ul class="industry-list reveal" role="list">
+      {
+        industries.items.map((item) => (
+          <li class="industry-item">
+            <span class="industry-dot" aria-hidden="true"></span>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .industry-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    row-gap: clamp(1rem, 2.5vw, 1.75rem);
+    border-block: 1px solid var(--line);
+    padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .industry-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+
+  .industry-dot {
+    width: 0.32em;
+    height: 0.32em;
+    background: var(--accent);
+    border-radius: 999px;
+    flex: none;
+  }
+</style>
